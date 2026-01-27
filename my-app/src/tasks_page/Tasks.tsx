@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -7,8 +9,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
-const tasks = [
+const initialTasks = [
   {
     id: 1,
     title: "Design homepage",
@@ -30,11 +44,73 @@ const tasks = [
 ]
 
 export default function Tasks() {
+  const [tasks, setTasks] = useState(initialTasks)
+  const [title, setTitle] = useState("")
+  const [status, setStatus] = useState("")
+  const [open, setOpen] = useState(false)
+
+  const handleAddTask = () => {
+    if (title.trim() && status.trim()) {
+      const newTask = {
+        id: tasks.length + 1,
+        title,
+        status,
+        priority: "Low", // Default priority
+      }
+      setTasks([...tasks, newTask])
+      setTitle("")
+      setStatus("")
+      setOpen(false)
+    }
+  }
+
   return (
     <div className="flex flex-col gap-4 p-0 w-full h-screen">
       <div className="text-left">
         <h2 className="text-2xl">Welcome back!</h2>
-        <p>Here's a list of your tasks.</p>
+        <p className="text-sm">Here's a list of your tasks.</p>
+      </div>
+
+      <div className="ml-auto">
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger>
+            <Button size="sm">Add Task</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader className="text-left">
+              <DialogTitle>Create Task</DialogTitle>
+              <DialogDescription>
+                Adding a new task to your task list.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4">
+              <div className="grid gap-3">
+                <Label htmlFor="title">Title</Label>
+                <Input
+                  id="title"
+                  name="title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                />
+              </div>
+              <div className="grid gap-3">
+                <Label htmlFor="status">Status</Label>
+                <Input
+                  id="status"
+                  name="status"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value)}
+                />
+              </div>
+            </div>
+            <DialogFooter className="flex flex-row justify-end">
+              <DialogClose asChild>
+                <Button variant="outline" size="sm">Cancel</Button>
+              </DialogClose>
+              <Button type="submit" size="sm" onClick={handleAddTask}>Create Task</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="rounded-md border">

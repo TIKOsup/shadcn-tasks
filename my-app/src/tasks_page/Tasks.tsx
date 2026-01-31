@@ -79,6 +79,10 @@ export default function Tasks() {
     }
   }
 
+  const handleDeleteTask = (id: number) => {
+    setTasks((prev) => prev.filter((task) => task.id !== id))
+  }
+
   return (
     <div className="flex flex-col gap-4 p-0 w-full h-screen">
       <div className="text-left">
@@ -160,7 +164,12 @@ export default function Tasks() {
                         <DropdownMenuSeparator />
                       </DropdownMenuGroup>
                       <DropdownMenuGroup>
-                        <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem
+                          variant="destructive"
+                          onClick={() => handleDeleteTask(task.id)}
+                        >
+                          Delete
+                        </DropdownMenuItem>
                       </DropdownMenuGroup>
                     </DropdownMenuContent>
                   </DropdownMenu>

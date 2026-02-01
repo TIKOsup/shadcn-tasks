@@ -135,6 +135,7 @@ export default function Tasks() {
 
   const handleDeleteTask = (id: number) => {
     setTasks((prev) => prev.filter((task) => task.id !== id))
+    setSelected((prev) => prev.filter((selectedId) => selectedId !== id))
   }
 
   const handleSelectAll = (checked: boolean) => {
@@ -236,20 +237,17 @@ export default function Tasks() {
                   />
                 </TableCell>
                 <TableCell>{task.taskId}</TableCell>
-                <TableCell>
-                  {task.tags && task.tags.length > 0 && (
-                    <div className="inline-flex flex-wrap gap-1 items-center">
-                      {task.tags.map((tag, index) => (
-                      <Badge key={index} variant="outline">
-                        {tag}
-                      </Badge>
-                      ))}
-                    </div>
-                  )}
-                  &nbsp;
-                  <span className="max-w-[500px] truncate">
-                    {task.title}
-                  </span>
+                <TableCell className="align-middle whitespace-nowrap">
+                  <div className="flex flex-nowrap gap-2 items-center flex-shrink-0">
+                    {task.tags.map((tag, index) => (
+                    <Badge key={index} variant="outline">
+                      {tag}
+                    </Badge>
+                    ))}
+                    <span className="max-w-[500px] truncate">
+                      {task.title}
+                    </span>
+                  </div>
                 </TableCell>
                 <TableCell>{task.status}</TableCell>
                 <TableCell>{task.priority}</TableCell>

@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -26,13 +26,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Ellipsis } from "lucide-react"
@@ -60,6 +54,7 @@ const initialTasks = [
 
 export default function Tasks() {
   const [tasks, setTasks] = useState(initialTasks)
+  const [selected, setSelected] = useState<number[]>([])
   const [title, setTitle] = useState("")
   const [status, setStatus] = useState("")
   const [open, setOpen] = useState(false)
@@ -83,6 +78,16 @@ export default function Tasks() {
     setTasks((prev) => prev.filter((task) => task.id !== id))
   }
 
+  const handleSelectAll = (checked: boolean) => {
+    setSelected(checked ? tasks.map((task) => task.id) : [])
+  }
+
+  const handleSelectRow = (id: number, checked: boolean) => {
+    setSelected((prev) =>
+      checked ? [...prev, id] : prev.filter((selectedId) => selectedId !== id)
+    )
+  }
+
   return (
     <div className="flex flex-col gap-4 p-0 w-full h-screen">
       <div className="text-left">
@@ -92,7 +97,7 @@ export default function Tasks() {
 
       <div className="ml-auto">
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger>
+          <DialogTrigger asChild>
             <Button size="sm">Add Task</Button>
           </DialogTrigger>
           <DialogContent>
@@ -136,6 +141,11 @@ export default function Tasks() {
         <Table className="text-left">
           <TableHeader>
             <TableRow>
+              <TableHead>
+                <Checkbox
+                  onCheckedChange={handleSelectAll}
+                />
+              </TableHead>
               <TableHead>Task</TableHead>
               <TableHead>Title</TableHead>
               <TableHead>Status</TableHead>
@@ -146,6 +156,14 @@ export default function Tasks() {
           <TableBody>
             {tasks.map((task) => (
               <TableRow key={task.id}>
+                <TableCell>
+                  <Checkbox
+                    checked={selected.includes(task.id)}
+                    onCheckedChange={(checked) =>
+                      handleSelectRow(task.id, Boolean(checked))
+                    }
+                  />
+                </TableCell>
                 <TableCell>{task.id}</TableCell>
                 <TableCell>{task.title}</TableCell>
                 <TableCell>{task.status}</TableCell>
@@ -153,11 +171,11 @@ export default function Tasks() {
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost">
+                      <Button variant="ghost" size="sm">
                         <Ellipsis />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent>
+                    <DropdownMenuContent align="end">
                       <DropdownMenuGroup>
                         <DropdownMenuItem>Edit</DropdownMenuItem>
                         <DropdownMenuItem>Make a copy</DropdownMenuItem>

@@ -30,7 +30,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Ellipsis } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUp, Ellipsis, Timer } from "lucide-react"
 
 const INITIAL_TASKS = [
   {
@@ -249,8 +249,20 @@ export default function Tasks() {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell>{task.status}</TableCell>
-                <TableCell>{task.priority}</TableCell>
+                <TableCell>
+                  <div className="flex w-[100px] items-center gap-2">
+                    <Timer className="w-4 h-4 inline-block" />
+                    <span>{task.status}</span>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex w-[100px] items-center gap-2">
+                    {task.priority === "High" && <ArrowUp className="w-4 h-4 inline-block" />}
+                    {task.priority === "Medium" && <ArrowRight className="w-4 h-4 inline-block" />}
+                    {task.priority === "Low" && <ArrowDown className="w-4 h-4 inline-block" />}
+                    <span>{task.priority}</span>
+                  </div>
+                </TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

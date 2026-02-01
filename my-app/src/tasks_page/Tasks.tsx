@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Badge } from "@/components/ui/badge"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,30 +32,85 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Ellipsis } from "lucide-react"
 
-const initialTasks = [
+const INITIAL_TASKS = [
   {
     id: 1,
-    title: "Design homepage",
+    taskId: "TASK-8782",
+    title: "You can't compres the program without quantifying the open-source SSD pixel!",
     status: "In Progress",
-    priority: "High",
+    priority: "Medium",
+    tags: ["Documentation"],
   },
   {
     id: 2,
-    title: "Implement authentication",
-    status: "Pending",
+    taskId: "TASK-7878",
+    title: "Try to calculate the EXE feed, maybe it will index the multi-byte pixel!",
+    status: "Backlog",
     priority: "Medium",
+    tags: ["Documentation"],
   },
   {
     id: 3,
-    title: "Set up database",
-    status: "Completed",
+    taskId: "TASK-7839",
+    title: "We need to bypass the neural TCP card!",
+    status: "Todo",
     priority: "High",
+    tags: ["Bug"],
+  },
+  {
+    id: 4,
+    taskId: "TASK-7823",
+    title: "The AGP application is down, navigate the online sensor so we can program the HDD microchip!",
+    status: "In Progress",
+    priority: "Low",
+    tags: ["Enhancement", "UI"],
+  },
+  {
+    id: 5,
+    taskId: "TASK-5562",
+    title: "The SAS interface is down, bypass the open-source pixel so we can back up the PNG bandwidth!",
+    status: "Backlog",
+    priority: "Medium",
+    tags: ["Feature"],
+  },
+  {
+    id: 6,
+    taskId: "TASK-3345",
+    title: "We need to index the multi-byte SMTP protocol!",
+    status: "Todo",
+    priority: "High",
+    tags: ["Bug"],
+  },
+  {
+    id: 7,
+    taskId: "TASK-1123",
+    title: "Try to compress the SQL array, maybe it will hack the neural firewall!",
+    status: "In Progress",
+    priority: "Low",
+    tags: [],
+  },
+  {
+    id: 8,
+    taskId: "TASK-1098",
+    title: "You can't parse the program without synthesizing the digital AI bandwidth!",
+    status: "Backlog",
+    priority: "High",
+    tags: ["Feature"],
+  },
+  {
+    id: 9,
+    taskId: "TASK-1001",
+    title: "We need to connect the optical SMTP protocol!",
+    status: "Todo",
+    priority: "Medium",
+    tags: ["Bug"],
   }
 ]
 
 export default function Tasks() {
-  const [tasks, setTasks] = useState(initialTasks)
+  const [tasks, setTasks] = useState(INITIAL_TASKS)
   const [selected, setSelected] = useState<number[]>([])
+  const [taskId, setTaskId] = useState("")
   const [title, setTitle] = useState("")
   const [status, setStatus] = useState("")
   const [open, setOpen] = useState(false)
@@ -63,11 +119,14 @@ export default function Tasks() {
     if (title.trim() && status.trim()) {
       const newTask = {
         id: tasks.length + 1,
+        taskId,
         title,
         status,
         priority: "Low", // Default priority
+        tags: ["Enhancement"],
       }
       setTasks([...tasks, newTask])
+      setTaskId("")
       setTitle("")
       setStatus("")
       setOpen(false)
@@ -87,6 +146,8 @@ export default function Tasks() {
       checked ? [...prev, id] : prev.filter((selectedId) => selectedId !== id)
     )
   }
+
+  const isAllSelected = tasks.length > 0 && selected.length === tasks.length
 
   return (
     <div className="flex flex-col gap-4 p-0 w-full h-screen">
@@ -108,6 +169,15 @@ export default function Tasks() {
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4">
+              <div className="grid gap-3">
+                <Label htmlFor="task">Task ID</Label>
+                <Input
+                  id="task"
+                  name="task"
+                  value={taskId}
+                  onChange={(e) => setTaskId(e.target.value)}
+                />
+              </div>
               <div className="grid gap-3">
                 <Label htmlFor="title">Title</Label>
                 <Input
@@ -143,7 +213,8 @@ export default function Tasks() {
             <TableRow>
               <TableHead>
                 <Checkbox
-                  onCheckedChange={handleSelectAll}
+                  checked={isAllSelected}
+                  onCheckedChange={(val) => handleSelectAll(val === true)}
                 />
               </TableHead>
               <TableHead>Task</TableHead>
@@ -164,8 +235,22 @@ export default function Tasks() {
                     }
                   />
                 </TableCell>
-                <TableCell>{task.id}</TableCell>
-                <TableCell>{task.title}</TableCell>
+                <TableCell>{task.taskId}</TableCell>
+                <TableCell>
+                  {task.tags && task.tags.length > 0 && (
+                    <div className="inline-flex flex-wrap gap-1 items-center">
+                      {task.tags.map((tag, index) => (
+                      <Badge key={index} variant="outline">
+                        {tag}
+                      </Badge>
+                      ))}
+                    </div>
+                  )}
+                  &nbsp;
+                  <span className="max-w-[500px] truncate">
+                    {task.title}
+                  </span>
+                </TableCell>
                 <TableCell>{task.status}</TableCell>
                 <TableCell>{task.priority}</TableCell>
                 <TableCell>

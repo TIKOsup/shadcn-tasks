@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Table,
@@ -279,7 +280,18 @@ export default function Tasks() {
                       <DropdownMenuGroup>
                         <DropdownMenuItem
                           variant="destructive"
-                          onClick={() => handleDeleteTask(task.id)}
+                          onClick={() => {
+                            handleDeleteTask(task.id)
+                            toast("Task \"" + task.taskId + "\" has been deleted", {
+                              position: "bottom-right",
+                              action: {
+                                label: "Undo",
+                                onClick: () => {
+                                  setTasks((prev) => [...prev, task])
+                                },
+                              }
+                            })
+                          }}
                         >
                           Delete
                         </DropdownMenuItem>
